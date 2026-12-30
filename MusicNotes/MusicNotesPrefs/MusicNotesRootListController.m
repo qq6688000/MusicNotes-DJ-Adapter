@@ -236,7 +236,7 @@ static NSString *MNLogPath(void) {
     (void)tableView;NSString *type=[self rowAt:indexPath][@"type"];
     double height=68;
     if([type isEqualToString:@"switch"])height=56;
-    else if([type isEqualToString:@"styles"])height=344;
+    else if([type isEqualToString:@"styles"])height=392;
     else if([type isEqualToString:@"themes"])height=148;
     else if([type isEqualToString:@"positions"])height=204;
     else if([type isEqualToString:@"slider"])height=112;
@@ -283,7 +283,7 @@ static NSString *MNLogPath(void) {
 - (void)buildButtons:(NSDictionary *)row cell:(UITableViewCell *)cell {
     NSString *type=row[@"type"],*key=row[@"key"];NSArray *titles,*icons,*choices=nil;
     NSInteger columns=2;
-    if([type isEqualToString:@"styles"]) {titles=@[@"视频同款",@"炫彩圆环",@"频谱条",@"跳动音符",@"直线波点",@"波浪线",@"放射星形"];icons=@[@"bolt.circle",@"circle.dotted",@"chart.bar.fill",@"music.note",@"ellipsis",@"waveform.path",@"sun.max"];choices=@[@6,@0,@1,@2,@3,@4,@5];}
+    if([type isEqualToString:@"styles"]) {titles=@[@"视频同款",@"自定义视频",@"炫彩圆环",@"频谱条",@"跳动音符",@"直线波点",@"波浪线",@"放射星形"];icons=@[@"bolt.circle",@"rectangle.inset.filled",@"circle.dotted",@"chart.bar.fill",@"music.note",@"ellipsis",@"waveform.path",@"sun.max"];choices=@[@6,@7,@0,@1,@2,@3,@4,@5];}
     else if([type isEqualToString:@"themes"]) {titles=@[@"彩虹",@"霓虹",@"火焰",@"海洋"];icons=@[];}
     else if([type isEqualToString:@"positions"]) {titles=@[@"左侧",@"右侧",@"顶部",@"底部",@"居中",@"默认位置"];icons=@[];}
     else if([type isEqualToString:@"quality"]) {titles=@[@"省电",@"均衡",@"清晰"];icons=@[];columns=3;}

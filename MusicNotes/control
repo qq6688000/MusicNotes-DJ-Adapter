@@ -1,6 +1,6 @@
 Package: com.ziggy.musicnotes
 Name: MusicNotes
-Version: 2.3.6
+Version: 2.3.6-2
 Architecture: iphoneos-arm
 Description: MusicNotes - 播放器 PCM 直取与音乐频谱浮层。
  Player-side AudioUnit and AudioQueue PCM hooks feed a real FFT visualizer.

@@ -304,7 +304,7 @@ static UIColor *MNColorForTheme(int theme, double hue, double amp) {
 }
 @property (nonatomic, assign) BOOL editingLayout;
 @property (nonatomic, assign) BOOL canDrag;
-@property (nonatomic, assign) int style;   // 0 ring, 1 bars, 2 notes, 3 linear dots, 4 wave, 5 starburst, 6 folded ring
+@property (nonatomic, assign) int style;   // 0 ring, 1 bars, 2 notes, 3 linear dots, 4 wave, 5 starburst, 6 folded ring, 7 custom video
 @property (nonatomic, assign) int theme;   // 0 rainbow, 1 neon, 2 fire, 3 ocean
 @property (nonatomic, assign) BOOL flowing; // colorMode 0: hue flows over time
 @property (nonatomic, assign) double flowHue; // 0..1, advances continuously
@@ -383,7 +383,45 @@ static UIColor *MNColorForTheme(int theme, double hue, double amp) {
         UIColor *glow = [[self colorAt:0.5 amp:1] colorWithAlphaComponent:0.65];
         CGContextSetShadowWithColor(ctx, CGSizeZero, 5.5 * self.glowStrength, glow.CGColor);
     }
-    if (self.style == 6) {
+    if (self.style == 7) {
+        // Custom video style: a 16:9 neon waveform card with a moving
+        // spectrum ribbon, beat flash, and bottom equalizer. It stays
+        // touch-light and uses the same captured PCM bands as every style.
+        CGFloat pad = 8.0, top = pad, cardW = w - pad * 2, cardH = h - pad * 2;
+        UIBezierPath *card = [UIBezierPath bezierPathWithRoundedRect:CGRectMake(pad, top, cardW, cardH) cornerRadius:14.0];
+        UIColor *edge = [self colorAt:0.5 amp:1.0];
+        CGContextSetFillColorWithColor(ctx, [[edge colorWithAlphaComponent:0.10 + self.kick * 0.12] CGColor]);
+        [card fill];
+        CGContextSetStrokeColorWithColor(ctx, [[edge colorWithAlphaComponent:0.55] CGColor]);
+        CGContextSetLineWidth(ctx, 1.5 + self.kick * 1.4);
+        [card stroke];
+        int points = 48;
+        CGFloat baseline = top + cardH * 0.52, ampH = cardH * 0.27;
+        for (int pass = 0; pass < 2; ++pass) {
+            CGContextSetLineWidth(ctx, pass ? 2.2 : 9.0);
+            CGContextSetLineCap(ctx, kCGLineCapRound);
+            CGContextBeginPath(ctx);
+            for (int i = 0; i <= points; ++i) {
+                double f = (double)i / points;
+                int bi = MIN(MN_BANDS - 1, (i * MN_BANDS) / points);
+                double a = bands[bi] * energy * (0.45 + 0.55 * kp);
+                double y = baseline - a * ampH;
+                CGPoint p = CGPointMake(pad + f * cardW, y);
+                if (!i) CGContextMoveToPoint(ctx, p.x, p.y); else CGContextAddLineToPoint(ctx, p.x, p.y);
+            }
+            UIColor *wave = [edge colorWithAlphaComponent:pass ? 0.98 : 0.20];
+            CGContextSetStrokeColorWithColor(ctx, wave.CGColor); CGContextStrokePath(ctx);
+        }
+        int bars = 32; CGFloat bw = (cardW - 16) / bars;
+        for (int i = 0; i < bars; ++i) {
+            double a = bands[(i * MN_BANDS) / bars];
+            CGFloat bh = 3 + a * cardH * 0.18 * (0.45 + 0.55 * kp);
+            CGFloat x = pad + 8 + i * bw;
+            UIColor *c = [self colorAt:(double)i / bars amp:a];
+            CGContextSetFillColorWithColor(ctx, c.CGColor);
+            CGContextFillRect(ctx, CGRectMake(x, top + cardH - 8 - bh, MAX(2.0, bw - 2), bh));
+        }
+    } else if (self.style == 6) {
         MNDrawReferenceRing(ctx,w,h,&dj,self.energy,self.kick,self.flowHue,
                             self.glowStrength,self.theme,self.flowing);
     } else if (self.style == 0) {
@@ -646,7 +684,7 @@ static void MNInstallHooks(void);
         BOOL flowing = MNBoolPref(CFSTR("flowing"), colorMode == 0);
         double size = MNNumPref(CFSTR("size"), 0.6);
         double opacity = MNNumPref(CFSTR("opacity"), 0.9);
-        if (style < 0 || style > 6) style = 6;
+        if (style < 0 || style > 7) style = 7;
         if (theme < 0 || theme > 3) theme = 0;
         if (size < 0.5) size = 0.5;
         if (size > 2.0) size = 2.0;
@@ -673,6 +711,7 @@ static void MNInstallHooks(void);
 
 - (CGSize)contentSizeForStyle:(int)style size:(double)size {
     if (style == 0 || style == 6) return CGSizeMake(260.0 * size, 260.0 * size);
+    if (style == 7) return CGSizeMake(320.0 * size, 180.0 * size);
     if (style == 1) return CGSizeMake(320.0 * size, 110.0 * size);
     if (style == 2) return CGSizeMake(220.0 * size, MNNoteHeight(220*size));
     if (style == 3) return CGSizeMake(300.0 * size, 110.0 * size);

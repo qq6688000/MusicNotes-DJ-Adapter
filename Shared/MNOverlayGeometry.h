@@ -36,6 +36,17 @@ static inline bool MNHitContent(int style,double w,double h,double x,double y,
     if(x<0||x>=w||y<0||y>=h) return false;
     if(editing) return true;
     double strength=energy*(0.35+0.65*kick),dy=y-h/2;
+    if(style==7) {
+        // The custom video card accepts its visible card/wave envelope;
+        // the overlay window itself remains touch-through outside edit mode.
+        double pad = 8.0, cardW = w - pad * 2, cardH = h - pad * 2;
+        if (x < pad || x > pad + cardW || y < pad || y > pad + cardH) return false;
+        double baseline = pad + cardH * 0.52;
+        double f = fmin(1.0, fmax(0.0, (x - pad) / cardW));
+        int bi = (int)fmin(63.0, fmax(0.0, f * 64.0));
+        double wave = bands[bi] * energy * (0.45 + 0.55 * (0.35 + 0.65 * kick));
+        return fabs(y - (baseline - wave * cardH * 0.27)) <= 24.0 || y > pad + cardH * 0.72;
+    }
     if(style==2) {
         int note=(int)(MNNoteCount*x/w);
         double amp=bands[note*6],top=MNNoteTop(amp,strength);

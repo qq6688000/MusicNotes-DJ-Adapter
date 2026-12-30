@@ -46,7 +46,7 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: MusicNotes-2.3.6-1-arm64-arm64e
+          name: MusicNotes-2.3.6-2-arm64-arm64e
           path: out/*.deb
           if-no-files-found: error
           retention-days: 30
@@ -55,7 +55,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "build-${GITHUB_RUN_NUMBER}" out/*.deb \
-            --title "MusicNotes 2.3.6-1 build ${GITHUB_RUN_NUMBER}" \
-            --notes "CI-built MusicNotes 2.3.6-1 packages (arm64e roothide and arm64 rootless)." \
+          gh release create "build-2.3.6-2-${GITHUB_RUN_NUMBER}" out/*.deb \
+            --title "MusicNotes 2.3.6-2 build ${GITHUB_RUN_NUMBER}" \
+            --notes "CI-built MusicNotes 2.3.6-2 packages (arm64e roothide and arm64 rootless)." \
             --target "$GITHUB_SHA"
