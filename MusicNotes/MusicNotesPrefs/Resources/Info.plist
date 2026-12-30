@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>MusicNotesPrefs</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.ziggy.musicnotesprefs</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>MusicNotes</string>
+	<key>CFBundleDisplayName</key>
+	<string>MusicNotes</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.3.6</string>
+	<key>CFBundleVersion</key>
+	<string>2.3.6</string>
+	<key>MinimumOSVersion</key>
+	<string>15.0</string>
+	<key>NSPrincipalClass</key>
+	<string>MusicNotesRootListController</string>
+</dict>
+</plist>

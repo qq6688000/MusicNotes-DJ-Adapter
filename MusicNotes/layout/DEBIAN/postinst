@@ -1,0 +1,7 @@
+#!/bin/sh
+# MusicNotes postinst (v1.0.0): intentionally does NOT respring.
+# v1.0.1 of ZiggyDiag killed SpringBoard here (sbreload / killall) while dpkg was
+# still configuring the package, which interrupted dpkg and resprung
+# the phone mid-install. Respring is now a manual step: after install,
+# tap "注销并重新加载 SpringBoard" in the MusicNotes Settings pane.
+exit 0

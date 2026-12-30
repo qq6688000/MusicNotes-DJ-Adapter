@@ -1,0 +1,52 @@
+name: MusicNotes arm64 arm64e
+run-name: minis-cloud-v1 MusicNotes build ${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MINIS_BUILD_ROUTE: minis-cloud-v1
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: brew install dpkg ldid
+
+      - name: Install Theos
+        run: |
+          git clone --depth=1 --recursive https://github.com/theos/theos.git "$RUNNER_TEMP/theos"
+          echo "THEOS=$RUNNER_TEMP/theos" >> "$GITHUB_ENV"
+
+      - name: Install iOS SDK
+        run: |
+          git clone --depth=1 https://github.com/theos/sdks.git "$RUNNER_TEMP/sdks"
+          cp -R "$RUNNER_TEMP/sdks/iPhoneOS16.5.sdk" "$RUNNER_TEMP/theos/sdks/"
+
+      - name: Build and package both layouts
+        run: python3 scripts/build-2.3.6.py --output "$GITHUB_WORKSPACE/out"
+
+      - name: Verify package architectures and contents
+        run: |
+          set -euo pipefail
+          for deb in out/*.deb; do
+            dpkg-deb --info "$deb"
+            dpkg-deb --contents "$deb"
+            dpkg-deb --field "$deb" Package Version Architecture
+            ar t "$deb"
+          done
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: MusicNotes-2.3.6-1-arm64-arm64e
+          path: out/*.deb
+          if-no-files-found: error
+          retention-days: 30

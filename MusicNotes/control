@@ -1,0 +1,14 @@
+Package: com.ziggy.musicnotes
+Name: MusicNotes
+Version: 2.3.6
+Architecture: iphoneos-arm
+Description: MusicNotes - 播放器 PCM 直取与音乐频谱浮层。
+ Player-side AudioUnit and AudioQueue PCM hooks feed a real FFT visualizer.
+ Includes filters for NetEase Cloud Music, QQ Music, Apple Music and more.
+ Neon ring with mirrored bass accents, seven visual styles and diagnostics.
+ Includes arm64 and arm64e slices in every executable binary.
+ Includes the system-mix capture service as an additional audio source.
+Maintainer: Ziggy <ziggy@example.com>
+Author: Ziggy
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)

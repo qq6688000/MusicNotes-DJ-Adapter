@@ -1,0 +1,6 @@
+#!/bin/sh
+# MusicNotes prerm (v1.0.0): intentionally does NOT respring.
+# Killing SpringBoard during removal interrupts dpkg the same way it
+# did during install in v1.0.1. The user resprings manually afterwards
+# (MusicNotes Settings pane, or Sileo) if the pane is still present.
+exit 0
